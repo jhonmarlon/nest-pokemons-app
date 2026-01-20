@@ -11,9 +11,14 @@ async function bootstrap() {
     new ValidationPipe({
       whitelist: true, // Remueve los datos que vengan en la petición que no hagan parte del DTO
       forbidNonWhitelisted: true, // Prohibe que se envíen datos adicionales no definidos en el DTO
+      transform: true, // Transforma los datos al tipo definido en el DTO
+      transformOptions: {
+        enableImplicitConversion: true, // Permite la conversión implícita de tipos
+      },
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT || 3002);
+  console.log('App running on port', process.env.PORT);
 }
 bootstrap();
